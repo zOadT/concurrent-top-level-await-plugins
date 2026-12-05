@@ -63,10 +63,8 @@ const attributesSpyPlugin = (
 				if (source.endsWith("index.js")) return null;
 
 				if (!(source in pluginCalls)) {
-					// @ts-expect-error
 					pluginCalls[source] = options;
 				} else if (!(source in bundlerCalls)) {
-					// @ts-expect-error
 					bundlerCalls[source] = options;
 				} else {
 					throw new Error(`Unexpected multiple calls for ${source}`);
@@ -94,7 +92,6 @@ export const rolldownPluginTestConfig: PluginTestConfig<RolldownBuild, Plugin> =
 		name: "rolldown-plugin",
 		createBundle: async (options) => {
 			const bundle = await rolldown({
-				experimental: { nativeMagicString: true },
 				input: options.input,
 				external: options.external,
 				plugins: [
