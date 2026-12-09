@@ -287,7 +287,7 @@ describe.each<PluginTestConfig<any, any>>([
 						"index.js",
 					),
 					include: /\.js$/,
-					external: /external/,
+					external: /^external\.js$/,
 				});
 
 				await runBundle(bundle);

@@ -152,9 +152,10 @@ export default function transformPlugin(options: {
 				if (!isAsyncModule) return;
 
 				const { magicString: _magicString } = transformOptions;
+				// TODO use _magicString directly when dropping support for rolldown<1.4
 				const magicString = new RolldownMagicString(code);
 
-				// NOTE: `build.rolldownOptions.experimental.nativeMagicString = true`
+				// NOTE: for rolldown<1.4 `build.rolldownOptions.experimental.nativeMagicString = true`
 				// does not work for vite...
 				if (!_magicString && !nativeMagicStringWarned) {
 					this.warn(

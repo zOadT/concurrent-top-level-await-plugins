@@ -37,7 +37,6 @@ npm install rolldown-plugin-concurrent-top-level-await --save-dev
 import concurrentTopLevelAwait from "rolldown-plugin-concurrent-top-level-await";
 
 export default defineConfig({
-	experimental: { nativeMagicString: true },
 	plugins: [concurrentTopLevelAwait()],
 });
 ```
